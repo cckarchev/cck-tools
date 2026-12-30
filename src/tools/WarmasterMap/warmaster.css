@@ -294,7 +294,7 @@
   }
   .warmaster-route header,
   .warmaster-route .cck-panel {
-    display: none !important;
+    display: none;
   }
   .warmaster-route main {
     display: block;

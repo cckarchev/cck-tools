@@ -16,8 +16,8 @@ Requiere Node 24 y npm.
 ```
 npm install        # instalar dependencias
 npm run dev        # servidor de desarrollo (puerto 8000)
-npm run lint       # ESLint
-npm run format     # formatear con Prettier
+npm run check      # lint y formato con Biome
+npm run check:fix  # aplicar los arreglos de Biome
 npm run typecheck  # tsc -b
 npm run test       # tests con Vitest
 npm run build      # build de producción a dist/
@@ -26,8 +26,8 @@ npm run preview    # previsualizar el build
 
 ## Deploy
 
-Push a `main` dispara el workflow de GitHub Actions, que corre lint,
-format:check, test y build, y publica `dist/` en GitHub Pages.
+Push a `main` dispara el workflow de GitHub Actions, que corre check,
+test y build, y publica `dist/` en GitHub Pages.
 
 La URL de Pages es `https://cckarchev.github.io/cck-tools/`. El `base` de Vite
 está fijado en `/cck-tools/` para que los assets resuelvan en esa URL; si se

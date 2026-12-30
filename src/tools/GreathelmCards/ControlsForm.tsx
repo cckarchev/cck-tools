@@ -10,8 +10,8 @@ import {
   Select,
   TextInput,
 } from '../../components/ui'
-import { catalog } from './equipment'
 import { getLoadout } from './card-logic'
+import { catalog } from './equipment'
 import type { CardData, CardSize, LoadoutKind, SelectionKey, UnitType } from './types'
 
 type Props = {

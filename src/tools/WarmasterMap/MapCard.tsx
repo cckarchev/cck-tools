@@ -1,4 +1,4 @@
-import { useMemo, type Ref } from 'react'
+import { type Ref, useMemo } from 'react'
 import { fairPlaySummary, shortSeed, sideChoiceSummary } from './summaries'
 import { buildSvg } from './svg'
 import { MISSIONS, TERRAIN_RULES } from './terrain'
@@ -35,6 +35,7 @@ export default function MapCard({ map, renderOptions, ref }: Props) {
         </div>
       </div>
       <div className="map-body">
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: the SVG is built by buildSvg, and the user seed only reaches it hashed */}
         <div className="svg-shell" dangerouslySetInnerHTML={{ __html: svgHtml }} />
         <div>
           <div className="legend-box">

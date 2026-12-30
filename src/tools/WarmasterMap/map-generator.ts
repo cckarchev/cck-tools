@@ -1,4 +1,4 @@
-import { choice, randBetween, rngFromSeed, type Rng } from './prng'
+import { choice, type Rng, randBetween, rngFromSeed } from './prng'
 import { isWater, MISSIONS, THEMES } from './terrain'
 import type {
   Density,
@@ -156,7 +156,7 @@ export function makeBlobPath(x: number, y: number, w: number, h: number, rng: Rn
     const r = 0.82 + rng() * 0.35
     pts.push([x + w / 2 + ((Math.cos(a) * w) / 2) * r, y + h / 2 + ((Math.sin(a) * h) / 2) * r])
   }
-  return 'M ' + pts.map((p) => p.map((n) => n.toFixed(2)).join(' ')).join(' L ') + ' Z'
+  return `M ${pts.map((p) => p.map((n) => n.toFixed(2)).join(' ')).join(' L ')} Z`
 }
 
 export function pointOnRoad(road: TerrainItem, t: number): Point {
@@ -661,7 +661,10 @@ function addMissionObjectives(
       { x: table.w * 0.5, y: topZoneY, label: 'O3', zone: 'A' },
       { x: table.w * 0.5, y: bottomZoneY, label: 'O4', zone: 'A' },
     ]
-    desired.forEach((o) => placeObjectiveStrict(items, objectives, table, o, rng, dep))
+
+    for (const objective of desired) {
+      placeObjectiveStrict(items, objectives, table, objective, rng, dep)
+    }
   }
 
   if (mission === 'village') {
@@ -820,5 +823,5 @@ export function generateMap(
 }
 
 export function generateNewBaseSeed(): string {
-  return 'WMR-' + Math.random().toString(36).slice(2, 8).toUpperCase()
+  return `WMR-${Math.random().toString(36).slice(2, 8).toUpperCase()}`
 }

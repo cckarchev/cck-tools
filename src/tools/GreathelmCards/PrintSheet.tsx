@@ -1,5 +1,5 @@
-import UnitCard from './UnitCard'
 import type { SavedCard } from './types'
+import UnitCard from './UnitCard'
 
 type Props = {
   cards: SavedCard[]

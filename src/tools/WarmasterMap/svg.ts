@@ -66,7 +66,7 @@ function drawObjectiveValidation(
   showOverlay: boolean,
 ): string {
   if (!showOverlay) return ''
-  if (!map.objectives || !map.objectives.length) return ''
+  if (!map.objectives?.length) return ''
   let out = ''
   const minGap = Math.min(30, Math.max(24, map.table.w * 0.28))
   for (const obj of map.objectives) {
@@ -174,7 +174,7 @@ function drawItem(
     out += `<rect x="${x}" y="${y}" width="${w}" height="${Math.max(6, h)}" rx="2" fill="${r.color}" stroke="#2c1a0c" stroke-width="2" transform="rotate(${item.angle || 0} ${cx} ${cy})" filter="url(#shadow-${hash(map.seed)})"/>`
     out += `<line x1="${x + 2}" y1="${cy}" x2="${x + w - 2}" y2="${cy}" stroke="rgba(255,230,170,.55)" stroke-width="1" transform="rotate(${item.angle || 0} ${cx} ${cy})"/>`
   } else if (item.type === 'obstacle') {
-    if (item.segments && item.segments.length) {
+    if (item.segments?.length) {
       for (const seg of item.segments) {
         const x1 = seg.x1 * sx,
           y1 = seg.y1 * sy,
@@ -207,7 +207,7 @@ function drawItem(
 // ---- label placement ----
 
 function itemAnchor(item: TerrainItem, sx: number, sy: number): { x: number; y: number } {
-  if (item.path && item.path.length) {
+  if (item.path?.length) {
     const p = pointOnRoad(item, 0.5)
     return { x: p.x * sx, y: p.y * sy }
   }
@@ -217,7 +217,7 @@ function itemAnchor(item: TerrainItem, sx: number, sy: number): { x: number; y: 
 type Rect = { x: number; y: number; w: number; h: number; leader?: boolean }
 
 function itemBoundsPx(item: TerrainItem, sx: number, sy: number): Rect {
-  if (item.path && item.path.length) {
+  if (item.path?.length) {
     const xs = item.path.map((p) => p.x * sx)
     const ys = item.path.map((p) => p.y * sy)
     const pad = Math.max(10, (item.width || item.h || 3) * sy + 8)

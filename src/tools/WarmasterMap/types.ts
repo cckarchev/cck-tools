@@ -21,13 +21,7 @@ export type TerrainType =
 export type ThemeKey = 'imperial' | 'wildlands' | 'chaos' | 'jungle' | 'desert'
 
 export type MissionKey =
-  | 'agnostic'
-  | 'takeHold'
-  | 'tower'
-  | 'village'
-  | 'wagon'
-  | 'breach'
-  | 'watchtower'
+  'agnostic' | 'takeHold' | 'tower' | 'village' | 'wagon' | 'breach' | 'watchtower'
 
 export type Density = 'light' | 'standard' | 'dense'
 export type PlayStyle = 'clear' | 'competitive' | 'narrative'

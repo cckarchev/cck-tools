@@ -97,7 +97,7 @@ export default function Controls({
 }: Props) {
   const handleMapsCount = (e: ChangeEvent<HTMLInputElement>) => {
     const n = Number(e.target.value)
-    onConfigChange({ mapsCount: Math.max(1, Math.min(12, isNaN(n) ? 1 : n)) })
+    onConfigChange({ mapsCount: Math.max(1, Math.min(12, Number.isNaN(n) ? 1 : n)) })
   }
 
   return (

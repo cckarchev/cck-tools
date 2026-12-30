@@ -3,7 +3,7 @@ import { isWater } from './terrain'
 import type { GeneratedMap, TerrainItem } from './types'
 
 export function shortSeed(seed: string): string {
-  return seed.length > 42 ? seed.slice(0, 42) + '…' : seed
+  return seed.length > 42 ? `${seed.slice(0, 42)}…` : seed
 }
 
 export function fairPlaySummary(map: GeneratedMap): string {
@@ -57,7 +57,7 @@ function sideScore(map: GeneratedMap, side: 'north' | 'south'): { total: number;
     if (tag && !tags.includes(tag)) tags.push(tag)
   }
   for (const item of map.items) {
-    const cy = item.path && item.path.length ? pointOnRoad(item, 0.5).y : item.y + item.h / 2
+    const cy = item.path?.length ? pointOnRoad(item, 0.5).y : item.y + item.h / 2
     if (cy < bandMin || cy > bandMax) continue
     if (['wood', 'denseForest', 'village', 'ruin'].includes(item.type))
       add(1.2, 'defended/dense ground')

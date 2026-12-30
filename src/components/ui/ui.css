@@ -108,15 +108,15 @@
   font-size: 14px;
 }
 
+.cck-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 .cck-button:hover:not(:disabled) {
   filter: brightness(1.06);
 }
 .cck-button:active:not(:disabled) {
   transform: translateY(1px);
-}
-.cck-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
 }
 
 .cck-button--primary {

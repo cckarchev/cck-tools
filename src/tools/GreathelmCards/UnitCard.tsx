@@ -1,6 +1,6 @@
 import type { Ref } from 'react'
-import type { CardData, Item } from './types'
 import { getArmorRows, getHeartCount, getItemRows, getWeaponRows } from './card-logic'
+import type { CardData, Item } from './types'
 
 type Props = {
   data: CardData
@@ -13,6 +13,7 @@ export default function UnitCard({ data, portraitUrl, ref }: Props) {
   const armorRows = getArmorRows(data)
   const itemRows = getItemRows(data)
   const heartCount = getHeartCount(data)
+  const heartIds = Array.from({ length: heartCount }, (_, position) => `heart-${position}`)
   const isPoker = data.cardSize === 'poker'
 
   return (
@@ -39,8 +40,8 @@ export default function UnitCard({ data, portraitUrl, ref }: Props) {
           )}
           {heartCount > 0 && (
             <div className={`hearts ${data.unitType === 'mounted' ? 'is-mounted' : 'is-foot'}`}>
-              {Array.from({ length: heartCount }, (_, i) => (
-                <Heart key={i} />
+              {heartIds.map((heartId) => (
+                <Heart key={heartId} />
               ))}
             </div>
           )}

@@ -1,8 +1,8 @@
 import { useCallback, useRef, useState } from 'react'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import Controls from './Controls'
 import MapCard from './MapCard'
 import { generateMap, generateNewBaseSeed } from './map-generator'
-import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import './warmaster.css'
 import type { GeneratedMap, GenerationConfig, PdfMode, RenderOptions } from './types'
 
@@ -110,7 +110,7 @@ export default function WarmasterMap() {
           pdf.addImage(img, 'JPEG', (pageW - w) / 2, (pageH - h) / 2, w, h)
         }
       } else {
-        const perRow = cards.length <= 2 ? cards.length : 2
+        const perRow = Math.min(cards.length, 2)
         const rows = Math.ceil(cards.length / perRow)
         const cellW = (pageW - margin * 2) / perRow
         const cellH = (pageH - margin * 2) / rows
