@@ -11,7 +11,7 @@ produce tres archivos HTML (`index.html`, `greathelm.html`, `warmaster.html`).
 
 ## Desarrollo
 
-Requiere Node 24 y npm.
+Requiere Node 26 y npm.
 
 ```
 npm install        # instalar dependencias
